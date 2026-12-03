@@ -7,7 +7,7 @@
 	">
   </a>
   <a href="https://www.npmjs.com/package/v-tmline">
-    <img src="https://img.shields.io/badge/unpacked_size-16.9_kB-bada55%20">
+    <img src="https://img.shields.io/badge/unpacked_size-17.0_kB-bada55%20">
   </a>
 <p>
 
@@ -46,6 +46,8 @@
 ```bash
 npm install v-tmline
 ```
+
+`vue` (`^3.5.0`) is a peer dependency: it must be installed in your project, which any Vue 3 application already does.
 
 ## Usage
 

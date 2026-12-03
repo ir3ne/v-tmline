@@ -23,6 +23,8 @@ yarn add v-tmline
 ```
 :::
 
+`vue` (`^3.5.0`) is a peer dependency: it must be installed in your project, which any Vue 3 application already does.
+
 ## Usage
 
 Import and use the component in your Vue application. Styles are bundled with the component, so no extra CSS import is needed:
