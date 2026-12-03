@@ -3,11 +3,11 @@
 </h1>
 <p align="center">
   <a href="https://github.com/ir3ne/v-tmline/">
-    <img src="https://img.shields.io/badge/release-v1.5.0-bada55%20
+    <img src="https://img.shields.io/badge/release-v1.6.0-bada55%20
 	">
   </a>
   <a href="https://www.npmjs.com/package/v-tmline">
-    <img src="https://img.shields.io/badge/unpacked_size-17.3_kB-bada55%20">
+    <img src="https://img.shields.io/badge/unpacked_size-16.9_kB-bada55%20">
   </a>
 <p>
 
@@ -49,13 +49,14 @@ npm install v-tmline
 
 ## Usage
 
-Import and use the component in your Vue application:
+Import and use the component in your Vue application. Styles are bundled with the component: no extra CSS import is needed.
 
 ```vue
-<script setup>
-import { Timeline } from 'v-tmline'
+<script setup lang="ts">
+import Timeline from 'v-tmline'
+import type { TimelineItem } from 'v-tmline'
 
-const timelineItems = [
+const timelineItems: TimelineItem[] = [
   {
 	id: 1,
 	label: 'First Point'
@@ -80,21 +81,31 @@ const timelineItems = [
 
 | Prop | Type | Default | Description | Available Options |
 |------|------|---------|-------------|-------------------|
-| items | Array | required | Array of timeline items. Each item must be an object with at least a `label` property | - |
-| mode | String | 'light' | Theme mode of the timeline | 'light', 'dark' |
-| fill | String | 'filled' | Style of timeline dots | 'filled', 'outlined' |
-| colored | String | '' | Custom color for the timeline (CSS color value) | Any valid CSS color |
-| align | String | 'left' | Alignment of the timeline | 'left', 'right' |
+| items | `TimelineItem[]` | required | Array of timeline items. Each item must be an object with at least a `label` property | - |
+| mode | `'light' \| 'dark'` | `'light'` | Theme mode of the timeline | 'light', 'dark' |
+| fill | `'filled' \| 'outlined'` | `'filled'` | Style of timeline dots | 'filled', 'outlined' |
+| colored | `string` | `''` | Custom color for the timeline (CSS color value) | Any valid CSS color |
+| align | `'left' \| 'right'` | `'left'` | Alignment of the timeline | 'left', 'right' |
 
 ## Timeline Items
 
-Each item in the `items` array should have the following structure:
+Each item in the `items` array has the following structure:
 
-```javascript
-{
-  id?: string | number, // Optional unique identifier
-  label: string        // Required text to display
+```ts
+interface TimelineItem {
+  label: string          // Required text to display
+  id?: string | number   // Optional unique identifier, used as the list key
+  slotName?: string      // Optional name of a custom slot used to render this item
+  [key: string]: unknown // Any additional data, available in slots
 }
+```
+
+## TypeScript
+
+The following types are exported: `TimelineItem`, `TimelineProps`, `TimelineMode`, `TimelineFill` and `TimelineAlign`.
+
+```ts
+import type { TimelineItem, TimelineMode } from 'v-tmline'
 ```
 
 ## Customization
@@ -160,10 +171,15 @@ You can customize the content of each timeline item using the slot feature: defa
   </Timeline>
 </template>
 ```
+Slots receive `{ item, index }`.
+
 #### Named Slot
+
+Set `slotName` on an item to render it with a matching named slot. If no slot with that name is provided, the `label` is shown.
 
 ```vue
 <template>
+  <Timeline :items="timelineItems">
   <!-- Custom slot for work items -->
 	<template #work="{ item }">
 		<div class="work-item">
@@ -179,6 +195,7 @@ You can customize the content of each timeline item using the slot feature: defa
 			<p>{{ item.school }}</p>
 		</div>
 	</template>
+  </Timeline>
 </template>
 ```
 
@@ -195,10 +212,11 @@ The component uses the following CSS classes that you can override:
 ## Full Example
 
 ```vue
-<script setup>
-import { Timeline } from 'v-tmline'
+<script setup lang="ts">
+import Timeline from 'v-tmline'
+import type { TimelineItem } from 'v-tmline'
 
-const timelineItems = [
+const timelineItems: TimelineItem[] = [
   {
     id: 1,
     label: 'Project Started',

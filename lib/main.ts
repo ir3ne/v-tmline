@@ -1,11 +1,12 @@
-import Timeline from './Timeline.vue';
+import Timeline from './Timeline.vue'
+import './v-timeline.css'
 
-// Dynamically inject CSS
-if (typeof document !== 'undefined') {
-  const style = document.createElement('link');
-  style.rel = 'stylesheet';
-  style.href = new URL('./v-timeline.css', import.meta.url).href;
-  document.head.appendChild(style);
-}
+export type {
+  TimelineItem,
+  TimelineProps,
+  TimelineMode,
+  TimelineFill,
+  TimelineAlign
+} from './types'
 
-export default Timeline;
+export default Timeline

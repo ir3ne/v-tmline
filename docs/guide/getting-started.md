@@ -25,13 +25,14 @@ yarn add v-tmline
 
 ## Usage
 
-Import and use the component in your Vue application:
+Import and use the component in your Vue application. Styles are bundled with the component, so no extra CSS import is needed:
 
 ```vue
-<script setup>
-import { Timeline } from 'v-tmline'
+<script setup lang="ts">
+import Timeline from 'v-tmline'
+import type { TimelineItem } from 'v-tmline'
 
-const timelineItems = [
+const timelineItems: TimelineItem[] = [
   {
 	id: 1,
 	label: 'First Point'
@@ -50,4 +51,12 @@ const timelineItems = [
 <template>
   <Timeline :items="timelineItems" />
 </template>
+```
+
+## TypeScript
+
+The package ships its own type declarations. These types are exported: `TimelineItem`, `TimelineProps`, `TimelineMode`, `TimelineFill` and `TimelineAlign`.
+
+```ts
+import type { TimelineItem, TimelineMode } from 'v-tmline'
 ```

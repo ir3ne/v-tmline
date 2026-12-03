@@ -8,8 +8,8 @@ The timeline component provides several slots to customize the content of your t
 
 | Slot Name | Scope Properties | Description |
 |-----------|-----------------|-------------|
-| `item` | `{ item }` | Default slot for timeline items. Used when `item.slotName` is not provided. |
-| `[dynamic]` | `{ item }` | Dynamic named slot based on `item.slotName`. Allows custom content for specific items. |
+| `item` | `{ item, index }` | Default slot for timeline items. Used when `item.slotName` is not provided. |
+| `[dynamic]` | `{ item, index }` | Dynamic named slot based on `item.slotName`. Allows custom content for specific items. If no slot with that name is provided, the `label` is shown. |
 
 ## Default Item Slot
 
@@ -57,5 +57,6 @@ You can use dynamic named slots by setting the `slotName` property on your timel
 Each slot provides access to:
 
 - `item`: The current timeline item object with all its properties
+- `index`: The position of the item in the `items` array
 
 This property can be used to customize the rendering of each timeline item based on its data.

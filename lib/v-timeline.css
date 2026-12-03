@@ -17,13 +17,18 @@
 
 .re-timeline-item-tail {
     position: absolute;
-    inset-block-start: 10px;
-    inset-inline-start: 4px;
-    height: calc(100% - 10px);
+    /* Starts right below the head: head offset + head height (14px) */
+    inset-block-start: 14px;
+    inset-block-start: calc((1lh - 14px) / 2 + 14px);
+    inset-inline-start: 6px;
+    height: calc(100% - 14px);
 }
 
 .re-timeline-item-head {
   position: absolute;
+  /* Vertically centered on the first line of text */
+  inset-block-start: 0;
+  inset-block-start: calc((1lh - 14px) / 2);
   width: 10px;
   height: 10px;
   border: 2px solid;
@@ -32,7 +37,7 @@
 
 .re-timeline-item-content {
   position: relative;
-  inset-block-start: -7px;
+  inset-block-start: 0;
   margin-inline-start: 26px;
   margin-inline-end: 0;
   margin-block-start: 0;
@@ -55,7 +60,7 @@
 
 .re-timeline.right .re-timeline-item-tail {
   inset-inline-start: unset;
-  inset-inline-end: 4px;
+  inset-inline-end: 6px;
 }
 
 .re-timeline.right .re-timeline-item-head {

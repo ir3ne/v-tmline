@@ -39,57 +39,26 @@
   </ul>
 </template>
 
-<script setup>
-import { computed } from 'vue'
+<script setup lang="ts">
 import { useTimelineProps } from './composables/useTimelineProps'
 import { useTimelineStyles } from './composables/useTimelineStyles'
+import type { TimelineItem, TimelineProps } from './types'
 
-const props = defineProps({
-  items: {
-    type: Array,
-    required: true,
-    validator: (items) => items.every(item => typeof item === 'object' && 'label' in item)
-  },
-  mode: {
-    type: String,
-    default: 'light',
-    validator: (value) => ['light', 'dark'].includes(value)
-  },
-  fill: {
-    type: String,
-    default: 'filled',
-    validator: (value) => ['filled', 'outlined'].includes(value)
-  },
-  colored: {
-    type: String,
-    default: ''
-  },
-  align: {
-    type: String,
-    default: 'left',
-    validator: (value) => ['left', 'right'].includes(value)
-  }
+const props = withDefaults(defineProps<TimelineProps>(), {
+  mode: 'light',
+  fill: 'filled',
+  colored: '',
+  align: 'left'
 })
 
-const timelineColor = computed(() => {
-  return props.colored
-    ? props.colored
-    : props.mode === "light"
-      ? "black"
-      : "white"
-})
-
-const headBackgroundColor = computed(() => {
-  return props.fill === "outlined"
-    ? "transparent"
-    : timelineColor.value
-})
-
-const emit = defineEmits(['item-click'])
+defineSlots<{
+  item?(props: { item: TimelineItem; index: number }): unknown
+  [slotName: string]: ((props: { item: TimelineItem; index: number }) => unknown) | undefined
+}>()
 
 const { timelineClasses } = useTimelineProps(props)
-const { getHeadStyle, getTailStyle } = useTimelineStyles(props)
+const { timelineColor, headBackgroundColor } = useTimelineStyles(props)
 
-
-const getItemKey = (item, index) => item.id || `timeline-item-${index}`
+const getItemKey = (item: TimelineItem, index: number) =>
+  item.id ?? `timeline-item-${index}`
 </script>

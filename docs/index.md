@@ -22,7 +22,7 @@ hero:
 features:
   - title: Mode
     icon: 🔆
-    details: Designer for both light and dark mode.
+    details: Designed for both light and dark mode.
   - title: Color
     icon: 🌈
     details: Default and custom color for bullets and tail.

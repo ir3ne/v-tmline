@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated
+vite.config.js
+vite.config.d.ts
+*.tsbuildinfo
+docs/.vitepress/cache
+docs/.vitepress/dist

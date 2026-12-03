@@ -1,7 +1,7 @@
 // https://vitepress.dev/guide/custom-theme
 import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
-import Timeline from '../../../src/components/Timeline.vue'
+import Timeline from '../../../lib/main'
 import './style.css'
 
 /** @type {import('vitepress').Theme} */
